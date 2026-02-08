@@ -1,0 +1,28 @@
+; Zona directa para empresa.local
+$TTL    86400
+@       IN      SOA     ns1.empresa.local. admin.empresa.local. (
+                        2024010101      ; Serial (YYYYMMDDNN)
+                        3600            ; Refresh (1 hora)
+                        1800            ; Retry (30 min)
+                        604800          ; Expire (1 semana)
+                        86400 )         ; Minimum TTL (1 dia)
+
+; Servidores de nombres (NS)
+@       IN      NS      ns1.empresa.local.
+
+; Registros A (direccion IPv4)
+ns1     IN      A       192.168.1.10
+www     IN      A       192.168.1.20
+mail    IN      A       192.168.1.30
+db      IN      A       192.168.1.40
+app     IN      A       192.168.1.50
+
+; Alias (CNAME)
+ftp     IN      CNAME   www.empresa.local.
+webmail IN      CNAME   mail.empresa.local.
+
+; Servidor de correo (MX)
+@       IN      MX      10 mail.empresa.local.
+
+; Registro TXT (SPF para correo)
+@       IN      TXT     "v=spf1 mx -all"

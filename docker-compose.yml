@@ -1,0 +1,11 @@
+services:
+  dns-server:
+    build: .
+    container_name: dns-server
+    hostname: ns1.empresa.local
+    ports:
+      - "5353:53/tcp"
+      - "5353:53/udp"
+    volumes:
+      - ./config:/etc/bind/zones:ro
+    restart: unless-stopped

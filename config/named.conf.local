@@ -1,0 +1,13 @@
+// Zona directa: empresa.local
+zone "empresa.local" {
+    type master;
+    file "/etc/bind/zones/db.empresa.local";
+    allow-transfer { none; };
+};
+
+// Zona inversa: 192.168.1.x
+zone "1.168.192.in-addr.arpa" {
+    type master;
+    file "/etc/bind/zones/db.192.168.1";
+    allow-transfer { none; };
+};

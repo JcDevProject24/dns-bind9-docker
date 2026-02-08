@@ -1,0 +1,20 @@
+// Configuracion global de BIND9
+options {
+    directory "/var/cache/bind";
+
+    // Escuchar en todas las interfaces
+    listen-on { any; };
+    listen-on-v6 { any; };
+
+    // Permitir consultas desde cualquier IP
+    allow-query { any; };
+
+    // Desactivar recursion (servidor autoritario)
+    recursion no;
+
+    // Seguridad: ocultar version
+    version "DNS Server";
+
+    // DNSSEC
+    dnssec-validation auto;
+};
